@@ -1,0 +1,422 @@
+<!doctype html>
+<!--
+  Launch report: one report for one test period of a feature behind a flag or a rollout.
+  How to fill it: copy this file for each period, a day for a short pilot or a week for a longer rollout.
+  Keep the sections and their order. Replace the made-up numbers, charts, and text with your own.
+  Write each share as two counts. Give each number its source and its date range.
+  The rules are in the section The review after launch in log.md.
+  All data here is made up, for the savings app of board.html. It holds no personal data.
+  Your copy must hold no personal data either: name each user by a letter, and leave out names, ids, and exact amounts.
+  Replace the three links in the header with the live dashboard, the hub page, and the ready ticket.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payday Auto-save Report</title>
+<style>
+:root {
+  --bg: #F6F8FB;
+  --surface: #FFFFFF;
+  --line: #E2E6EE;
+  --fg: #1A2233;
+  --muted: #5F6779;
+  --accent: #0055FF;
+  --accent-soft: #EAF3FF;
+  --ok: #0E8A57;
+  --ok-soft: #E6F7EE;
+  --warn: #B26A00;
+  --warn-soft: #FFF3DF;
+  --bar: #8DB4FF;
+  --loss: #C93A3F;
+  --loss-soft: #FDECEC;
+  --base: #8A92A3;
+  --skip: #C5CBD6;
+  --display: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #070E1A; --surface: #0D1524; --line: #2B3445; --fg: #EFF2F7; --muted: #A3AABA;
+    --accent: #6FA8FF; --accent-soft: #0F2347; --ok: #3CC98C; --ok-soft: #0D2A1E;
+    --warn: #F0A93A; --warn-soft: #2E2210; --bar: #2F5DB3; --loss: #F07175; --loss-soft: #2E1214;
+    --base: #7D8596; --skip: #3A4356;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #070E1A; --surface: #0D1524; --line: #2B3445; --fg: #EFF2F7; --muted: #A3AABA;
+  --accent: #6FA8FF; --accent-soft: #0F2347; --ok: #3CC98C; --ok-soft: #0D2A1E;
+  --warn: #F0A93A; --warn-soft: #2E2210; --bar: #2F5DB3; --loss: #F07175; --loss-soft: #2E1214;
+  --base: #7D8596; --skip: #3A4356;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 var(--display); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 32px 16px 64px; display: grid; gap: 40px; }
+h1, h2, h3 { margin: 0; line-height: 1.3; text-wrap: balance; }
+h1 { font-size: clamp(26px, 4vw, 36px); }
+h2 { font-size: 20px; }
+h3 { font-size: 16px; }
+p { margin: 0; }
+a { color: var(--accent); }
+code { font: 13px/1.4 var(--mono); }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.level { font: 500 12px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+header { display: grid; gap: 8px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; }
+section { display: grid; gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 10px; min-width: 0; }
+.counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--c, var(--line)); border-radius: 14px; padding: 14px 16px; display: grid; gap: 4px; align-content: start; }
+.tile .role { font: 500 11px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c); }
+.tile .v { font: 700 28px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.tile .l { font-weight: 600; }
+.tile .n { font-size: 13px; color: var(--muted); }
+.r-main { --c: var(--accent); }
+.r-sub { --c: var(--ok); }
+.r-guard { --c: var(--warn); }
+.r-context { --c: var(--base); }
+.bars { display: grid; gap: 6px; }
+.bar { display: grid; grid-template-columns: minmax(110px, 220px) minmax(0, 1fr) 64px; gap: 12px; align-items: center; }
+.bar .name { font-size: 14px; font-weight: 600; }
+.bar .track { height: 20px; border-radius: 6px; background: var(--accent-soft); overflow: hidden; }
+.bar .fill { height: 100%; background: var(--bar); border-radius: 6px; }
+.bar .num { text-align: right; font: 600 14px/1 var(--mono); }
+.bar.child .name { padding-left: 18px; font-weight: 500; }
+.bar.leaf .name { padding-left: 36px; font-weight: 500; }
+.fill.ok { background: var(--ok); }
+.fill.later { background: var(--accent); }
+.fill.undo { background: var(--warn); }
+.fill.lost { background: var(--loss); }
+.fill.skip { background: var(--skip); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; background: var(--k); vertical-align: -1px; }
+.legend .dash::before { height: 0; border-top: 2px dashed var(--k); background: none; vertical-align: 3px; width: 16px; }
+.journeys { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.journey ol { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; }
+.journey li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; }
+.journey time { font: 600 13px/1.55 var(--mono); color: var(--muted); }
+svg { display: block; width: 100%; height: auto; }
+svg text { font: 11px var(--mono); fill: var(--muted); }
+.gridline { stroke: var(--line); stroke-width: 1; }
+.mark { stroke: var(--fg); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.line-flag { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.line-hold { fill: none; stroke: var(--warn); stroke-width: 2; }
+.line-base { fill: none; stroke: var(--base); stroke-width: 2; stroke-dasharray: 6 4; }
+.s-ok { fill: var(--ok); }
+.s-later { fill: var(--accent); }
+.s-undo { fill: var(--warn); }
+.s-lost { fill: var(--loss); }
+.s-skip { fill: var(--skip); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 13px; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill { display: inline-block; font: 500 12px/1 var(--mono); border-radius: 999px; padding: 5px 10px; white-space: nowrap; color: var(--c); background: var(--c-soft); }
+.p-result { --c: var(--ok); --c-soft: var(--ok-soft); }
+.p-chance { --c: var(--warn); --c-soft: var(--warn-soft); }
+.p-loss { --c: var(--loss); --c-soft: var(--loss-soft); }
+.correction { border-left: 5px solid var(--warn); }
+.marks { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; }
+.marks li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; }
+.points { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+@media (max-width: 560px) {
+  .bar { grid-template-columns: minmax(0, 1fr) 56px; }
+  .bar .track { grid-column: 1 / -1; grid-row: 2; }
+  .bar.child .name { padding-left: 10px; }
+  .bar.leaf .name { padding-left: 20px; }
+  .marks li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  table, tbody, tr, td { display: block; }
+  thead { display: none; }
+  tr { padding: 10px 0; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
+  td { border: 0; padding: 0; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; }
+  td::before { content: attr(data-label); color: var(--muted); font-size: 13px; }
+  td:first-child { grid-template-columns: minmax(0, 1fr); font-weight: 600; }
+  td:first-child::before { content: none; }
+  td .pill { justify-self: start; }
+  svg text { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header>
+    <p class="level">Review after launch · Payday 1 December 2026</p>
+    <h1>Payday auto-save, 1 December</h1>
+    <p class="muted">Pocket Goal. The flag moves a share of each salary into the goal of the user, on the day the salary lands. On for 30 of every 100 users with a linked bank since 27 November. The other 70 are the holdout. Read by the product owner on 3 December 2026. Production builds only, team devices removed.</p>
+    <p class="links"><a href="#dashboard">Live dashboard</a> <a href="#hub">Hub: all reports of this feature</a> <a href="#ticket">Ready ticket</a></p>
+  </header>
+
+  <section aria-labelledby="h-key">
+    <h2 id="h-key">1. The key numbers</h2>
+    <p class="muted small">The ready ticket names each number and the direction that the team expects. One user counts once, with a retry window of 48 hours after the salary.</p>
+    <div class="counts">
+      <div class="tile r-main"><span class="role">Main metric, expect up</span><span class="v">570 of 640</span><span class="l">Saved on payday</span><span class="n">Flag group. Holdout: 488 of 1,480. Baseline of the past three paydays: 31 of 100.</span></div>
+      <div class="tile r-sub"><span class="role">Sub-metric, expect up</span><span class="v">541 of 612</span><span class="l">Auto-saves that moved at the first try</span><span class="n">71 failed at the first try. 52 of the 71 saved later.</span></div>
+      <div class="tile r-guard"><span class="role">Guardrail, expect flat</span><span class="v">9 of 640</span><span class="l">Support tickets about money that moved</span><span class="n">Holdout: 11 of 1,480. p = 0.15, could be chance.</span></div>
+      <div class="tile r-guard"><span class="role">Guardrail, expect flat</span><span class="v">23 of 541</span><span class="l">Moved the money back within 24 hours</span><span class="n">15 of the 23 are new users. See the splits.</span></div>
+      <div class="tile r-context"><span class="role">Context, no change expected</span><span class="v">2,120</span><span class="l">Salaries that landed</span><span class="n">Average of the past three paydays: 2,050.</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-pattern">
+    <h2 id="h-pattern">2. The pattern</h2>
+    <p>Most salaries landed between 09:00 and 10:00, and the auto-save acted at once. 288 of 640 users in the flag group got their salary in that hour.</p>
+    <div class="card">
+      <h3>Salaries that landed in the flag group, by hour</h3>
+      <div class="bars">
+        <div class="bar"><span class="name">06:00 to 08:00</span><div class="track"><div class="fill" style="width:14%"></div></div><span class="num">41</span></div>
+        <div class="bar"><span class="name">08:00 to 09:00</span><div class="track"><div class="fill" style="width:33%"></div></div><span class="num">96</span></div>
+        <div class="bar"><span class="name">09:00 to 10:00</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="num">288</span></div>
+        <div class="bar"><span class="name">10:00 to 12:00</span><div class="track"><div class="fill" style="width:36%"></div></div><span class="num">104</span></div>
+        <div class="bar"><span class="name">12:00 to 17:00</span><div class="track"><div class="fill" style="width:25%"></div></div><span class="num">71</span></div>
+        <div class="bar"><span class="name">17:00 to 24:00</span><div class="track"><div class="fill" style="width:14%"></div></div><span class="num">40</span></div>
+      </div>
+      <p class="muted small">Source: events table, salary_detected and autosave_tried, 1 December 00:00 to 23:59, flag group, production builds.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-groups">
+    <h2 id="h-groups">3. The outcome groups</h2>
+    <p>What happened to each of the 640 exposed users. Each user is in one group only.</p>
+    <div class="card">
+      <div class="bars">
+        <div class="bar"><span class="name">Salary landed, flag on</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="num">640</span></div>
+        <div class="bar child"><span class="name">Skipped by design, balance below the safe level</span><div class="track"><div class="fill skip" style="width:4%"></div></div><span class="num">28</span></div>
+        <div class="bar child"><span class="name">Auto-save tried</span><div class="track"><div class="fill" style="width:96%"></div></div><span class="num">612</span></div>
+        <div class="bar leaf"><span class="name">Moved at the first try, kept</span><div class="track"><div class="fill ok" style="width:81%"></div></div><span class="num">518</span></div>
+        <div class="bar leaf"><span class="name">Moved at the first try, moved back within 24 h</span><div class="track"><div class="fill undo" style="width:4%"></div></div><span class="num">23</span></div>
+        <div class="bar leaf"><span class="name">First try failed, saved within 48 h</span><div class="track"><div class="fill later" style="width:8%"></div></div><span class="num">52</span></div>
+        <div class="bar leaf"><span class="name">First try failed, no saving within 48 h</span><div class="track"><div class="fill lost" style="width:3%"></div></div><span class="num">19</span></div>
+      </div>
+      <p class="small">Of the 52 who saved later, the app retry moved the money for 38, and 14 moved it by hand. Counted for each try, 71 of 612 tries failed. Counted for each user, only 19 of 612 did not save.</p>
+      <p class="muted small">Retry window: the next transfer by the same user to the same goal within 48 hours of the salary. The holdout and the baseline use the same window.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-journeys">
+    <h2 id="h-journeys">4. Journeys</h2>
+    <p>Four users, one from each main group. No names, no ids, and no amounts.</p>
+    <div class="journeys">
+      <article class="card journey">
+        <h3>User A: saved after a retry</h3>
+        <ol>
+          <li><time>09:02</time><span>Salary landed. Auto-save tried at once.</span></li>
+          <li><time>09:02</time><span>The bank did not answer in time.</span></li>
+          <li><time>10:02</time><span>The app tried again, and the money moved.</span></li>
+          <li><time>+48 h</time><span>Money still in the goal.</span></li>
+        </ol>
+      </article>
+      <article class="card journey">
+        <h3>User B: moved the money back</h3>
+        <ol>
+          <li><time>08:47</time><span>Salary landed. 10 percent moved to the goal.</span></li>
+          <li><time>13:20</time><span>Moved the whole amount back. Reason picked: "I need this money now".</span></li>
+          <li><time>13:21</time><span>Turned the auto-save off. New user, 9 days since install.</span></li>
+        </ol>
+      </article>
+      <article class="card journey">
+        <h3>User C: saved by hand</h3>
+        <ol>
+          <li><time>09:01</time><span>Salary landed. A card payment landed in the same second.</span></li>
+          <li><time>09:01</time><span>Auto-save failed. The balance changed before the transfer.</span></li>
+          <li><time>10:01</time><span>Retry skipped. The balance was below the safe level.</span></li>
+          <li><time>+34 h</time><span>Moved money to the goal by hand.</span></li>
+        </ol>
+      </article>
+      <article class="card journey">
+        <h3>User D: no saving</h3>
+        <ol>
+          <li><time>09:04</time><span>Salary landed. The bank did not answer in time.</span></li>
+          <li><time>10:04</time><span>The retry failed again, with a time-out.</span></li>
+          <li><time>11:04</time><span>Third try skipped. The app stops after two tries.</span></li>
+          <li><time>+48 h</time><span>No transfer to the goal.</span></li>
+        </ol>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-timeline">
+    <h2 id="h-timeline">5. Timeline of all exposed events</h2>
+    <div class="card">
+      <h3>Exposed users by the hour that the salary landed, by outcome</h3>
+      <svg viewBox="0 0 640 250" role="img" aria-labelledby="tl-title tl-desc">
+        <title id="tl-title">Exposed users by hour and outcome</title>
+        <desc id="tl-desc">Stacked bars for six hour groups. The 09:00 to 10:00 group holds 288 users, with 46 saved later and 13 with no saving. A dashed line marks the flag change at 11:05.</desc>
+        <line class="gridline" x1="48" y1="200" x2="630" y2="200"/>
+        <line class="gridline" x1="48" y1="140" x2="630" y2="140"/>
+        <line class="gridline" x1="48" y1="80" x2="630" y2="80"/>
+        <text x="40" y="204" text-anchor="end">0</text>
+        <text x="40" y="144" text-anchor="end">100</text>
+        <text x="40" y="84" text-anchor="end">200</text>
+        <!-- One bar per hour group. Scale: 0.6 px per user. From the bottom: kept, saved later, moved back, no saving, skipped. -->
+        <g>
+          <rect class="s-ok" x="62" y="177.8" width="72" height="22.2"/>
+          <rect class="s-undo" x="62" y="176.6" width="72" height="1.2"/>
+          <rect class="s-skip" x="62" y="175.4" width="72" height="1.2"/>
+          <text x="98" y="168.4" text-anchor="middle">41</text>
+          <text x="98" y="220" text-anchor="middle">06-08</text>
+        </g>
+        <g>
+          <rect class="s-ok" x="158" y="150.2" width="72" height="49.8"/>
+          <rect class="s-later" x="158" y="149" width="72" height="1.2"/>
+          <rect class="s-undo" x="158" y="146.6" width="72" height="2.4"/>
+          <rect class="s-lost" x="158" y="145.4" width="72" height="1.2"/>
+          <rect class="s-skip" x="158" y="142.4" width="72" height="3"/>
+          <text x="194" y="135.4" text-anchor="middle">96</text>
+          <text x="194" y="220" text-anchor="middle">08-09</text>
+        </g>
+        <g>
+          <rect class="s-ok" x="254" y="74.6" width="72" height="125.4"/>
+          <rect class="s-later" x="254" y="47" width="72" height="27.6"/>
+          <rect class="s-undo" x="254" y="41.6" width="72" height="5.4"/>
+          <rect class="s-lost" x="254" y="33.8" width="72" height="7.8"/>
+          <rect class="s-skip" x="254" y="27.2" width="72" height="6.6"/>
+          <text x="290" y="20.2" text-anchor="middle">288</text>
+          <text x="290" y="220" text-anchor="middle">09-10</text>
+        </g>
+        <g>
+          <rect class="s-ok" x="350" y="145.4" width="72" height="54.6"/>
+          <rect class="s-later" x="350" y="143.6" width="72" height="1.8"/>
+          <rect class="s-undo" x="350" y="141.2" width="72" height="2.4"/>
+          <rect class="s-lost" x="350" y="140" width="72" height="1.2"/>
+          <rect class="s-skip" x="350" y="137.6" width="72" height="2.4"/>
+          <text x="370" y="130.6" text-anchor="middle">104</text>
+          <text x="386" y="220" text-anchor="middle">10-12</text>
+        </g>
+        <g>
+          <rect class="s-ok" x="446" y="162.8" width="72" height="37.2"/>
+          <rect class="s-later" x="446" y="162.2" width="72" height="0.6"/>
+          <rect class="s-undo" x="446" y="160.4" width="72" height="1.8"/>
+          <rect class="s-lost" x="446" y="159.8" width="72" height="0.6"/>
+          <rect class="s-skip" x="446" y="157.4" width="72" height="2.4"/>
+          <text x="482" y="150.4" text-anchor="middle">71</text>
+          <text x="482" y="220" text-anchor="middle">12-17</text>
+        </g>
+        <g>
+          <rect class="s-ok" x="542" y="178.4" width="72" height="21.6"/>
+          <rect class="s-undo" x="542" y="177.8" width="72" height="0.6"/>
+          <rect class="s-lost" x="542" y="177.2" width="72" height="0.6"/>
+          <rect class="s-skip" x="542" y="176" width="72" height="1.2"/>
+          <text x="578" y="169" text-anchor="middle">40</text>
+          <text x="578" y="220" text-anchor="middle">17-24</text>
+        </g>
+        <!-- A change mark. 11:05 sits a little past the middle of the 10:00 to 12:00 bar. -->
+        <line class="mark" x1="389" y1="96" x2="389" y2="206"/>
+        <text x="393" y="106">11:05 cap</text>
+      </svg>
+      <p class="legend"><span style="--k: var(--ok)">Moved at the first try, kept</span><span style="--k: var(--accent)">Saved later</span><span style="--k: var(--warn)">Moved back</span><span style="--k: var(--loss)">No saving</span><span style="--k: var(--skip)">Skipped by design</span></p>
+      <p class="small">The 09:00 to 10:00 bar holds 288 users: 209 kept, 46 saved later, 9 moved back, 13 with no saving, and 11 skipped. Most of the failures of the day are in this hour.</p>
+      <p class="muted small">Source: events table, 1 December 00:00 to 23:59, flag group. The 11:05 change touched only the transfers after it.</p>
+    </div>
+    <div class="card">
+      <h3>Changes during the rollout</h3>
+      <ul class="marks">
+        <li><span class="level">16 Nov 10:00</span><span>Rollout step: flag on for 5 of every 100 users with a linked bank.</span></li>
+        <li><span class="level">24 Nov 14:00</span><span>Fix: if the balance is below the safe level, the app skips the auto-save.</span></li>
+        <li><span class="level">27 Nov 10:00</span><span>Rollout step: flag on for 30 of every 100. The other 70 become the holdout.</span></li>
+        <li><span class="level">1 Dec 11:05</span><span>Flag change: the app sends at most 10 transfers each second to Bank 2.</span></li>
+      </ul>
+    </div>
+    <div class="card correction">
+      <h3>The watch after the 11:05 change</h3>
+      <p>The watch ran from 11:05 to 12:40, with a check every 10 minutes. It waited for the first real transfers to Bank 2 after the cap. At 12:30 it said: "No first-try failures at Bank 2 since the change." The watch stopped on the word of the product owner.</p>
+      <p><strong>Correction:</strong> the warehouse shows 3 first-try failures at Bank 2 between 11:05 and 11:30, all time-outs. The app retried each one an hour later, and the money moved. The live view shows only the latest state of each transfer, so the 3 looked like first-try moves. The claim above stays, so that readers who saw it can see what changed.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-cause">
+    <h2 id="h-cause">6. The cause of the main problem</h2>
+    <div class="card">
+      <p>The main problem is the 71 first-try failures. 52 of them timed out, all at Bank 2. 49 of the 52 came between 09:00 and 09:20, and 3 came after the cap of 11:05.</p>
+      <p><strong>From the logs:</strong> Bank 2 answered "too many requests" 49 times between 09:00 and 09:20. It takes at most 20 requests each second from one app, and each transfer makes 3 requests. At 09:01 the app sent 57 transfers in one second.</p>
+      <p><strong>From the code:</strong> <code>autosave/scheduler.ts</code>, function <code>onSalaryDetected</code>, sends each transfer in the same second that the salary lands. Nothing spreads the transfers over time. When many salaries land at once, the app goes over the limit of the bank.</p>
+      <p>The cap of 11:05 cut the time-outs, but it did not stop them. 10 transfers each second still make 30 requests, over the limit of 20. A spread of the transfers over minutes fixes the cause. See ticket PG-41.</p>
+      <p>The other 19 failures came from a balance that changed between the check and the transfer, often a card payment in the same second. They spread over the day, and the retry rule covers them.</p>
+      <p class="muted small">Sources: application logs, autosave service, 1 December 09:00 to 09:20. Code at the release of 27 November.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-compare">
+    <h2 id="h-compare">7. With and without the feature, against the baseline</h2>
+    <p>The flag group and the holdout have the same conditions: a linked bank, a goal set, a salary found by the same rule, app version 5.2 or later, and a salary on 1 December. The baseline has the same conditions on the past three paydays, before the flag existed.</p>
+    <p class="muted small">Cycle: users get their salary once a month, so the baseline uses the same payday in each month. The past three paydays are 1 September, 1 October, and 30 October. 1 November was a Sunday, so salaries landed on Friday 30 October.</p>
+    <div class="card">
+      <h3>Share of users who saved, by hours after the salary</h3>
+      <svg viewBox="0 0 640 260" role="img" aria-labelledby="cmp-title cmp-desc">
+        <title id="cmp-title">Saved within 48 hours: flag group, holdout, and baseline</title>
+        <desc id="cmp-desc">The flag group line rises to 78 of 100 in the first hour and ends at 89 of 100 at 48 hours. The holdout ends at 33 of 100. The dashed baseline of the past three paydays ends at 31 of 100, close to the holdout.</desc>
+        <line class="gridline" x1="48" y1="220" x2="620" y2="220"/>
+        <line class="gridline" x1="48" y1="170" x2="620" y2="170"/>
+        <line class="gridline" x1="48" y1="120" x2="620" y2="120"/>
+        <line class="gridline" x1="48" y1="70" x2="620" y2="70"/>
+        <line class="gridline" x1="48" y1="20" x2="620" y2="20"/>
+        <text x="40" y="224" text-anchor="end">0</text>
+        <text x="40" y="174" text-anchor="end">25</text>
+        <text x="40" y="124" text-anchor="end">50</text>
+        <text x="40" y="74" text-anchor="end">75</text>
+        <text x="40" y="24" text-anchor="end">100</text>
+        <text x="48" y="242" text-anchor="start">0 h</text>
+        <text x="191" y="242" text-anchor="middle">12 h</text>
+        <text x="334" y="242" text-anchor="middle">24 h</text>
+        <text x="477" y="242" text-anchor="middle">36 h</text>
+        <text x="620" y="242" text-anchor="end">48 h</text>
+        <!-- x = 48 + hours * 11.92. y = 220 - share * 2. Points at 0, 1, 2, 4, 8, 12, 24, 36, 48 hours. -->
+        <polyline class="line-base" points="48,220 59.9,204 71.8,196 95.7,188 143.4,180 191,174 334,164 477.1,160 620,158"/>
+        <polyline class="line-hold" points="48,220 59.9,202 71.8,194 95.7,186 143.4,178 191,172 334,162 477.1,158 620,154"/>
+        <polyline class="line-flag" points="48,220 59.9,64 71.8,54 95.7,50 143.4,48 191,46 334,44 477.1,42.8 620,41.8"/>
+        <text x="612" y="34" text-anchor="end">Flag group 89</text>
+        <text x="612" y="146" text-anchor="end">Holdout 33</text>
+        <text x="612" y="176" text-anchor="end">Baseline 31</text>
+      </svg>
+      <p class="legend"><span style="--k: var(--accent)">Flag group, 1 Dec</span><span style="--k: var(--warn)">Holdout, 1 Dec</span><span class="dash" style="--k: var(--base)">Baseline, average of the past three paydays</span></p>
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Number</th><th>Flag group</th><th>Holdout</th><th>Baseline</th><th>Test</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Number">Saved within 48 h</td><td data-label="Flag group" class="num">570 of 640</td><td data-label="Holdout" class="num">488 of 1,480</td><td data-label="Baseline" class="num">31 of 100</td><td data-label="Test"><span class="pill p-result">p &lt; 0.001</span></td></tr>
+          <tr><td data-label="Number">Support tickets about money that moved</td><td data-label="Flag group" class="num">9 of 640</td><td data-label="Holdout" class="num">11 of 1,480</td><td data-label="Baseline" class="num">7 of 1,000</td><td data-label="Test"><span class="pill p-chance">p = 0.15, could be chance</span></td></tr>
+          <tr><td data-label="Number">Balance below zero within 48 h</td><td data-label="Flag group" class="num">4 of 640</td><td data-label="Holdout" class="num">12 of 1,480</td><td data-label="Baseline" class="num">8 of 1,000</td><td data-label="Test"><span class="pill p-chance">p = 0.79, could be chance</span></td></tr>
+        </tbody>
+      </table>
+      <p class="muted small">Fisher's exact test, two-sided, flag group against holdout. The team uses 0.05 as the threshold. The baseline is the average of three paydays, so it has no test. Source: events and support tables, the same conditions on each side.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-splits">
+    <h2 id="h-splits">8. Splits</h2>
+    <p>The feature behaves differently under load and for new users. It behaves the same on both platforms.</p>
+    <div class="card">
+      <table>
+        <thead><tr><th>Split</th><th>Group 1</th><th>Group 2</th><th>Test</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Split">Load: first try failed, salary at 09:00 to 10:00 against other hours</td><td data-label="Group 1" class="num">59 of 277</td><td data-label="Group 2" class="num">12 of 335</td><td data-label="Test"><span class="pill p-loss">p &lt; 0.001</span></td></tr>
+          <tr><td data-label="Split">Bank: first try failed, Bank 2 against Banks 1 and 3</td><td data-label="Group 1" class="num">55 of 214</td><td data-label="Group 2" class="num">16 of 398</td><td data-label="Test"><span class="pill p-loss">p &lt; 0.001</span></td></tr>
+          <tr><td data-label="Split">Segment: moved the money back within 24 h, new users (under 30 days) against others</td><td data-label="Group 1" class="num">15 of 120</td><td data-label="Group 2" class="num">8 of 421</td><td data-label="Test"><span class="pill p-loss">p &lt; 0.001</span></td></tr>
+          <tr><td data-label="Split">Platform: saved within 48 h, iOS against Android</td><td data-label="Group 1" class="num">301 of 338</td><td data-label="Group 2" class="num">269 of 302</td><td data-label="Test"><span class="pill p-chance">p = 1.0, could be chance</span></td></tr>
+        </tbody>
+      </table>
+      <p class="muted small">Fisher's exact test, two-sided. Load and bank overlap: most salaries at Bank 2 land between 09:00 and 10:00. This data does not show which of the two causes the failures. The logs in section 6 do.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-open">
+    <h2 id="h-open">9. Open points</h2>
+    <div class="card">
+      <ol class="points">
+        <li>Spread the auto-save transfers over 15 minutes after a salary lands, to stay under the limit of each bank. Ticket <a href="#ticket-pg-41">PG-41</a>.</li>
+        <li>New users move the money back more often. Show a new user the share, and ask for a yes before the first auto-save. Ticket <a href="#ticket-pg-42">PG-42</a>.</li>
+        <li>Support tickets: 9 of 640 against 11 of 1,480, p = 0.15, could be chance. Read again on the next payday, with the 30 of every 100 group. Log row D4.</li>
+        <li>The next payday falls on a public holiday in many countries. Salaries can land a day early. Name it as an outside event in the next report.</li>
+      </ol>
+      <p class="muted small">Next report: the payday of January 2027, after PG-41 ships.</p>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

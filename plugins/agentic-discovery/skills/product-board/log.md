@@ -94,3 +94,50 @@ Rules for the goal check:
 5. If a projection is within about 10 percent of the goal, write "Borderline", with the projected number. A row this close can go either way, so the reader watches it.
 6. In What to do, write one or two concrete next steps for each row. If a ticket or a log row exists for the item, point to it. A next step that a person can do this week is more useful than a general wish.
 7. Write no names of people. Write a role, as the log does.
+
+## The review after launch
+
+A review after launch tells the team whether a feature does what its ready ticket said. Use it for a feature that launches behind a flag or a rollout. `launch-report.html` is one report with made-up data. It comes from the savings app in `board.html`, with a new auto-save rule behind a flag.
+
+The section Rules for numbers of the skill `product-manager` applies to each number here. Read it, also with `po_scope: tickets`. These rules add to it, and do not repeat it.
+
+### Before the launch
+
+1. The ready ticket names the numbers that the review reads, each with the direction that the team expects. The skill `product-owner` asks for them in the field Metric. If the ticket does not name them, ask the owner before the flag goes on. The four kinds are:
+   - Main metric: the one number that tells whether the feature works, for example "people who save each week".
+   - Sub-metric: a step that explains the main metric, for example "auto-saves that run without an error".
+   - Guardrail: a number that must not get worse, for example "support tickets about money that moved".
+   - Context: a number that the feature does not control, but that moves the others, for example "new installs" or "paydays in the period".
+2. Give each chart or card on the dashboard its role and what the team expects, in the title. An example is "Guardrail, expect flat: failed transfers per 100 transfers". Group the charts by role, in this order: main metric, sub-metrics, guardrails, context.
+
+### The comparison
+
+3. Compare each period with the same point in the cycle of the product. Name the cycle and why it fits. For a product with a weekly rhythm, use the same weekday. For a product with paydays or billing dates as its rhythm, use the same day of the month. For a seasonal product, use the same season. Take the average of several past cycles, not one, for example the four Mondays before the launch. One past cycle can be a good or a bad day by chance. Show the baseline as a line next to the actual line. If the product has no clear cycle, compare with a holdout group. If there is no holdout group, compare with the period just before the launch. Say which one you used in the report.
+4. Mark each change on the timeline of each chart: a rollout step, a flag change, or a fix. Give each mark its date and time. A reader can then see which change came before which move.
+5. Count the outcomes for each goal of a user, not for each try. A user who tried again and then got what they wanted is not a loss. Rule 1 of Rules for numbers gives the unit. Name the window for a retry, for example "the next try by the same user within 30 minutes". Use the same window on both sides of the comparison.
+6. Compare like with like. The baseline group has the same conditions as the group with the feature: the same hours, the same segment, and the same threshold for exposure. For example, the feature acts only on goals over 500. Then the baseline holds only goals over 500. Name each condition that you matched.
+7. Split the results by each condition that changes how the feature behaves. Examples are load, a segment of users, a platform, and the capacity on the other side of a marketplace. A feature can help at a quiet hour and hurt at a busy hour. A total hides that.
+8. Use a test that fits the sample. For small counts, use an exact test, for example Fisher's exact test. Give the p value next to each gap. If the p value is above the threshold that the team uses, write `could be chance` next to the gap. Never call a gap a result on one small period. Read it again in the next period.
+
+### The report
+
+9. Write one report for each test period: a day for a short pilot, a week for a longer rollout. Copy `launch-report.html`. Keep its sections in this order:
+   1. The key numbers.
+   2. The pattern: when and where the feature acted.
+   3. The outcome groups: a funnel of what happened to each exposed user.
+   4. A few journeys of single users, with no personal data. Name each user by a letter, such as User A. Leave out names, ids, and exact amounts that can identify a person.
+   5. A timeline of all exposed events, with the changes of rule 4 on it.
+   6. The cause of the main problem. Read it from the logs or the code. Rule 5 of Rules for numbers applies.
+   7. With and without the feature, against the baseline of rule 3.
+   8. The splits of rule 7.
+   9. Open points. Each finding that needs a change links to its ticket.
+
+   Keep one hub page for each feature. It links the live dashboard and the report of each period, newest first, with one line of the key result for each.
+
+### The watch
+
+10. Right after a flag change, watch the live data. Wait for the first real events that show that the change works. Write each check as one line with its time. Stop on the word of the owner. A live view can miss short events, for example an item that changed state between two checks. After the watch, compare each claim of the watch with the warehouse. If a claim was wrong, write "Correction:" and the right read in the same place, as rule 6 of Rules for a read says. Keep the wrong claim.
+
+### The findings
+
+11. Each finding that needs a change becomes a ticket. Link the ticket from the report, in the open points. A finding outside the question of the review is a follow-up, as rule 6 of Rules for numbers says. A question for a person becomes a log row, as for any read.

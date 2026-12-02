@@ -66,6 +66,8 @@ A ticket is ready when it holds the first six of these fields. Sprint planning a
 6. Open questions: each question that can block the ship, with who answers it and the ship default for the case with no answer. If there are none, the field says so.
 7. Size: the t-shirt size from the lead, when the lead sized it.
 
+Some features launch behind a flag or a rollout. For such a feature, the field Metric names four kinds of number: the main metric, the sub-metrics, the guardrails, and the context metrics. Give each number the direction that the team expects. The section The review after launch in `log.md` of the skill `product-board` defines each kind, and uses them after the launch.
+
 A ticket that lacks a field is not ready. Keep it below every ready ticket. In the ticket, list the missing fields.
 
 ## Grooming
