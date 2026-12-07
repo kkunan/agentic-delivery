@@ -40,7 +40,17 @@ Write the answer as the device list in the section Design, or ask the gate owner
 2. Read the platform guide of each platform. The section Platform guides lists them.
 3. Read the design notes file.
 4. Look at the screens that exist today, in the newest screenshots.
-5. Write the state list and the device list of the ticket. Show both to the gate owner with the first frames.
+5. Read the whole feature, not only the screen of this ticket. Map the screens that lead to it, the screens that it leads to, and the place of each piece of information. Draw the frames inside that map.
+6. Write the message of each screen. The section What a screen says gives the rule.
+7. Write the state list and the device list of the ticket. Show both to the gate owner with the first frames.
+
+## What a screen says
+
+A screen that lists data with no message says nothing. Before the first frame, write the one thing that a person of each target group knows or does after a glance at the screen. The field User value of the ticket names the groups.
+
+- Link each message to a promise of the product, from the roadmap or the strategy.
+- If the screen serves more than one group, show how the message changes for each group. If one message serves all of them, say why.
+- Put the message where the eye lands first, and make its next step the main action.
 
 ## Every state of a screen
 
@@ -89,7 +99,7 @@ Render each frame as an image at its real size, and look at it before anybody el
 
 Before the gate owner sees a set of frames, a fresh agent critiques them. It did not draw them, so it does not share your view of them.
 
-1. Give the agent the rendered frames, the state list, the device list, the design system, and the design notes file. Give it the checklist of this skill, from "Every state of a screen" to "Layout, text, and motion".
+1. Give the agent the rendered frames, the state list, the device list, the design system, and the design notes file. Give it the checklist of this skill, from "What a screen says" to "Layout, text, and motion".
 2. Tell it to load the skills `design-critique` and `accessibility-review`, and the platform guide of each platform.
 3. It reports each finding with the frame, the problem, a fix, and a severity of high, medium, or low.
 4. Fix each finding, or write why you keep the frame as it is.

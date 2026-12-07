@@ -76,6 +76,26 @@ The result is True, Partly false, or False. Each row names its source and its da
 5. If the code is one of the sources, explain a number with the code that makes it. Name the file and the function in the evidence. The fix can then act on the cause, not only on the number. Keep the options and the pick in product terms.
 6. A finding outside the question becomes a follow-up item at the end of the memo. Do not fix it, and do not add it to the pick. The person who decides then answers one question at a time.
 
+### See, then act
+
+Before a redesign of a screen, find out what people see on it and what they do next. If no data shows it, the first ticket adds that tracking. The design waits for the data, for example two weeks of it. A redesign without this data guesses which part of the screen fails.
+
+Track only data that cannot lead back to one person. Some values describe the person, such as health, money, or a place. Send such a value only after the person says yes to it in a separate question. A switch that is off by default is not that question. Send it also only after the privacy review that the team uses.
+
+## User groups
+
+A product often serves more than one kind of user. Each group needs a different message, so measure the groups before you write tickets for them.
+
+1. Start from the people that the roadmap or the strategy names. Link each group to the promise of the product that serves it.
+2. Define each group by a signal that the data stores. Examples are a reading that only a wearable device sends, or a profile field that the person filled. If the signal is a proxy, say what it misses.
+3. Count each group against one named total, such as the people active in the last four weeks. Give the overlaps, because one person can be in two groups.
+4. Keep two more groups. One is the people with no signal yet. The other is any group that the data shows but the roadmap does not name. A large group that the roadmap does not name is a decision for the person who decides.
+5. For each group, write what the product gives it today, what it lacks, and the one message that the product says to it.
+6. Count only. Read no message text and no user id into the file.
+7. Measure the shares again each month, or at the interval that the section Product Manager names. The shares change as new people join.
+
+The field User value of each ticket names its group with these names. A share from one source does not add to a share from another source, unless the two sources join on the same people.
+
 ## Privacy
 
 A memo holds no personal data of a user or a customer, such as a name, an email, a phone number, or an account id. Quote a number or a paraphrase. The same rule covers the decision record and each ticket that you write.
@@ -83,6 +103,7 @@ A memo holds no personal data of a user or a customer, such as a name, an email,
 ## When you work
 
 - When the gate owner asks for a memo.
+- At the interval of the section User groups, to measure the shares again.
 - In each grooming pass of `product-owner`. List each ticket whose user value or metric has no evidence, as a decision to prepare. Put the list in the one message of the pass. Do not send a ticket on the list to the lead until its decision is recorded.
 
 ## Expert skills
