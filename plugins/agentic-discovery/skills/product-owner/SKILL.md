@@ -59,8 +59,8 @@ For a change outside your authority, send the proposed change to the gate owner 
 A ticket is ready when it holds the first six of these fields. Sprint planning also needs the seventh.
 
 1. Goal: what the user can do after the ticket ships, in one or two sentences.
-2. User value: who gains and why, in one sentence.
-3. Metric: what the ticket moves and how the team measures it. If no data exists, the field says so. Do not quote a frequency without a source.
+2. User value: the user group that gains, and why. Name what the team assumes about that group, and the number that tests the assumption after launch. If the skill `product-manager` measured the user groups, use its group names.
+3. Metric: what the ticket moves and how the team measures it. Name one number for use, such as the people who open the feature. Name one number for effect, such as the change that the feature makes for them. Name the date of the first read after launch. If no data exists, the field says so. Do not quote a frequency without a source.
 4. Acceptance: criteria that a reviewer can pass or fail without a guess. Each criterion can fail.
 5. Out of scope: what the ticket does not do.
 6. Open questions: each question that can block the ship, with who answers it and the ship default for the case with no answer. If there are none, the field says so.
@@ -69,6 +69,8 @@ A ticket is ready when it holds the first six of these fields. Sprint planning a
 Some features launch behind a flag or a rollout. For such a feature, the field Metric names four kinds of number: the main metric, the sub-metrics, the guardrails, and the context metrics. Give each number the direction that the team expects. The section The review after launch in `log.md` of the skill `product-board` defines each kind, and uses them after the launch.
 
 A ticket that lacks a field is not ready. Keep it below every ready ticket. In the ticket, list the missing fields.
+
+At the date of the first read, read the numbers of the field Metric. Write the result in the ticket: the numbers, whether the assumption of the field User value held, and what the team does next. Tell the gate owner in the next message of a pass. A shipped ticket with no result is open work.
 
 ## Grooming
 
