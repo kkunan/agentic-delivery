@@ -70,9 +70,83 @@ Draw each state that a user can reach. A state that the frames do not show is a 
 Draw each device class and posture that the section Design names. Examples are a small phone, a large phone, and a foldable folded, open, and in tabletop posture. Others are a tablet in both orientations, and a narrow and a wide web window.
 
 - Use the extra space of a large screen to remove steps. Show on one screen what a phone needs a scroll, a tab, or a second screen for. Do not stretch the phone layout, and do not add content only to fill space.
-- Choose the width of each pane from its content. An equal split is one option, not the default. A list and its detail often fit one third and two thirds.
+- Split by the shape of the screen. If the screen has a fold or a hinge, split at the fold, open flat or half-open. Each pane gets one physical side, and every control stays off the fold.
+- On one unbroken screen, such as a tablet or a wide web window, choose the width of each pane from its content. An equal split is one option, not the default. A list and its detail often fit one third and two thirds.
 - Make two panes look like two areas. Use a different surface color, more space, or a divider.
 - Give every area a purpose. If a pane has nothing to show, give it a summary, a hint, or the next action. An empty area with no purpose is a defect.
+
+## Large screens
+
+These rules come from the platform guides that the section Sources lists, and from the gate owner's comments.
+
+### Size by window, not by device
+
+- Choose a layout from the window size class, not from the device or its orientation. A window can be a part of the screen, for example in split screen.
+- Android width classes: compact under 600 dp, medium 600 to 839 dp, expanded 840 to 1199 dp, large 1200 to 1599 dp, and extra-large 1600 dp and more. Height is compact under 480 dp, medium to 899 dp, and expanded from 900 dp.
+- Apple size classes: each of width and height is compact or regular. The system sets them from the device, the window, and the multitasking state.
+- Check the height too. A phone held sideways has a medium width but a compact height, so two panes do not fit.
+- Draw the frames at the breakpoint widths, not only at the full screen of each device.
+
+### The size changes while the app runs
+
+- A person can rotate, fold, unfold, or resize the window in the middle of a task. Draw the screen on both sides of each change.
+- Keep the same functions at every size. Only the amount that shows at one time changes.
+- Keep the state through the change: the scroll position, the typed text, the keyboard, the selection, and the playback position.
+- Make the change recognizable. The item that the person looked at stays in view. When a list and its detail get narrow, the detail stays.
+- Write a fold note for each frame set. It says what stays, what moves, and what hides as the device opens or closes.
+
+### Choose a known layout
+
+Use one of the three canonical layouts of Android, or say why none fits:
+
+- List and detail: two panes side by side. The detail means something alone, for example one email. A compact window shows one pane at a time.
+- Supporting pane: the main area holds about two thirds, and the support pane holds the rest. Android gives 70 and 30 percent at expanded width, and an equal split at medium width. The support content means something only beside the main content. A compact window puts it below the main content or in a sheet.
+- Feed: a grid of items of the same kind, for example news or photos. The number of columns grows with the width.
+
+On iPad, a split view has two or three columns. Use a split view only at regular width. Let a person hide a pane, and give more than one way to show it again.
+
+### Navigation
+
+- Apple says to consider a tab bar first on iPad. A sidebar needs a large amount of space in both directions.
+- A sidebar shows no more than two levels. Do not hide it by default, because a person cannot find what they cannot see.
+- If the app moves from a tab bar to a sidebar on a wide screen, keep the same destinations in the same order.
+
+### Folds and hinges
+
+- Keep important content and every control out of the fold or the hinge. Use the fold as a natural line between two areas.
+- Content can cross a flat fold that hides nothing, for example the text of a wide card. Controls cannot.
+- Tabletop posture, folded along a horizontal line: content above the fold, controls below it. Video calls and playback suit it.
+- Book posture, folded along a vertical line: two pages, one on each side. Long reading suits it.
+- Do not put a control close to the fold. A person cannot reach it well there.
+
+### Wide content
+
+- Size each card to its content, not to the full width of the pane.
+- Keep lines of text at a readable length. A wide screen gets more columns, not longer lines.
+- Keep the related data of a person in one area. Do not spread one set of numbers across both panes.
+- In a narrow pane, give each choice button its own row at full width. Do not squeeze buttons into one row with empty space below.
+- If a wide frame changes the phone screen, name that change in the ticket.
+
+### Keyboard, pointer, and pen
+
+A tablet often has a keyboard, a trackpad, or a pen. Draw the states that each input adds:
+
+- A visible focus on each control, in the order of the Tab key and the arrow keys.
+- The Enter key sends, and the Escape key closes a sheet or a menu.
+- A hover state on each control, and a menu on a right click where a long press opens one.
+- Tap targets of 48 dp at least on Android, and 44 points at least on Apple platforms.
+
+### Test sizes
+
+Android names these test sizes:
+
+- A 1:1 foldable inner screen, 802 by 802 dp.
+- A 4:3 screen, 1024 by 768 dp.
+- An 8-inch tablet, 1024 by 640 dp.
+- A 10.5-inch tablet, 1280 by 800 dp.
+- A 13-inch laptop, 1600 by 900 dp.
+
+Apple names no sizes. Draw each size class that the iPad allows in full screen and in split screen.
 
 ## Reach and tap
 
@@ -151,4 +225,17 @@ The critique pass uses `design-critique` and `accessibility-review` from the `de
 /plugin install design@knowledge-work-plugins
 ```
 
-The checklist of this skill comes from the gate owner's comments on the frames of one product, on phones, a foldable, and a tablet.
+## Sources
+
+The checklist of this skill comes from the gate owner's comments on the frames of one product, on phones, a foldable, and a tablet. The section Large screens also takes its numbers and terms from these pages, read in December 2026. If a platform changes a number, the platform page wins.
+
+- Android window size classes: https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes
+- Android canonical layouts: https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts
+- Android folds and postures: https://developer.android.com/develop/ui/compose/layouts/adaptive/foldables/make-your-app-fold-aware
+- Android adaptive app quality, tiers 1 to 3: https://developer.android.com/docs/quality-guidelines/adaptive-app-quality
+- Android large-screen test sizes: https://developer.android.com/docs/quality-guidelines/large-screen-app-quality
+- Apple layout and size classes: https://developer.apple.com/design/human-interface-guidelines/layout
+- Apple iPad: https://developer.apple.com/design/human-interface-guidelines/designing-for-ipados
+- Apple multitasking: https://developer.apple.com/design/human-interface-guidelines/multitasking
+- Apple split views: https://developer.apple.com/design/human-interface-guidelines/split-views
+- Apple sidebars: https://developer.apple.com/design/human-interface-guidelines/sidebars
