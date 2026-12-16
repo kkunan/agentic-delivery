@@ -88,7 +88,8 @@ plugin does not need it. It has six skills:
 - `agentic-discovery:product-designer` makes the Product Owner draw the frames of a ticket before a
   team starts. It maps the whole feature and writes what each screen says to each user group. It
   covers every state and device of a screen, the platform guides, and a critique
-  pass by a fresh agent before the gate owner sees the frames.
+  pass by a fresh agent before the gate owner sees the frames. Its large-screen rules for
+  tablets, foldables, and resizable windows come from the Android and Apple guides.
 
 A Product Owner session of the delivery plugin needs this plugin. A team of people can also use
 the Product Owner alone, with no delivery plugin. Copy `templates/agentic-discovery.md` from this
